@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CS2 eSports — Фан-сайт</title>
+  <meta name="description" content="Фан-сайт кіберспортивної команди та турнірів CS2 — односторінковий HTML/CSS/JS файл." />
+  <style>
+    :root{
+      --bg:#0b0f1a; --card:#0f1724; --muted:#9fb0c1; --accent:#ff4d4f; --accent-2:#ffd24d; --glass:rgba(255,255,255,0.03);
+      --radius:12px; --accent-3:#17b978;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;color:#eaf6ff;background:linear-gradient(180deg,var(--bg),#03060a);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1200px;margin:26px auto;padding:18px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    .btn{background:var(--accent);color:#071428;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{background:linear-gradient(180deg,var(--card),#071022);border-radius:var(--radius);padding:18px;box-shadow:0 12px 36px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:1.6rem}
+    .muted{color:var(--muted)}
+
+    /* matches */
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .filter{padding:8px 12px;border-radius:999px;background:var(--glass);color:var(--muted);cursor:pointer}
+    .matches{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .match{padding:12px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+    .team{display:flex;align-items:center;gap:10px}
+    .badge{width:48px;height:48px;border-radius:8px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:800}
+    .time{font-size:12px;color:var(--muted)}
+
+    /* teams */
+    .teams-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+    .team-card{padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);text-align:center}
+    .team-logo{width:80px;height:80px;margin:0 auto;border-radius:12px;background:linear-gradient(135deg,#111827,#1f2937);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent)}
+
+    /* highlights */
+    .highlights{display:flex;gap:12px;margin-top:12px}
+    .video-card{flex:1;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,0.03)}
+    iframe{width:100%;height:220px;border:0;display:block}
+
+    /* standings */
+    .table{width:100%;border-collapse:collapse;margin-top:8px;background:transparent}
+    .table th,.table td{padding:10px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .pos{width:36px}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);padding:16px}
+    .modal.open{display:flex}
+    .modal-box{max-width:900px;width:100%;background:linear-gradient(180deg,#071a26,#021018);border-radius:12px;padding:18px}
+    .close{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+
+    /* footer */
+    footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.matches{grid-template-columns:1fr}.teams-grid{grid-template-columns:repeat(2,1fr)}.highlights{flex-direction:column}}
+    @media(max-width:560px){nav{display:none}.teams-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">CS2</div>
+        <div>
+          <div style="font-weight:800">CS2 eSports Hub</div>
+          <div class="muted" style="font-size:12px">Новини, матчі, склади, хайлайти</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Головна</a>
+        <a href="#matches">Матчі</a>
+        <a href="#teams">Команди</a>
+        <a class="btn" href="#standings">Турнір</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="card">
+          <h1>CS2 eSports Hub</h1>
+          <p class="muted">Актуальні матчі, склади команд, результати та відео-хайлайти. Все в одному демо-файлі.</p>
+
+          <div style="margin-top:12px" id="matches">
+            <div class="controls">
+              <div class="filter" data-filter="all">Усі</div>
+              <div class="filter" data-filter="live">Live</div>
+              <div class="filter" data-filter="upcoming">Найближчі</div>
+              <div class="filter" data-filter="past">Завершені</div>
+            </div>
+
+            <div class="matches" id="matchList">
+              <!-- match items populated in JS -->
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h3 style="margin:0 0 8px 0">Хайлайти</h3>
+            <div class="highlights">
+              <div class="video-card card">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Highlight 1" allowfullscreen></iframe>
+              </div>
+              <div class="video-card card">
+                <iframe src="https://www.youtube.com/embed/oHg5SJYRHA0" title="Highlight 2" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3>Головний турнір</h3>
+            <div class="muted" style="font-size:13px">Груповий етап — 2025</div>
+            <table class="table" id="standings">
+              <thead><tr><th class="pos">#</th><th>Команда</th><th>І</th><th>O</th></tr></thead>
+              <tbody>
+                <tr><td class="pos">1</td><td>Team Alpha</td><td>6</td><td>15</td></tr>
+                <tr><td class="pos">2</td><td>Red Dragons</td><td>6</td><td>12</td></tr>
+                <tr><td class="pos">3</td><td>Blue Snipers</td><td>6</td><td>9</td></tr>
+                <tr><td class="pos">4</td><td>Wildcard</td><td>6</td><td>3</td></tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top:12px"><button class="btn" id="refreshStandings">Оновити</button></div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Підписка</h3>
+            <p class="muted" style="font-size:13px">Отримуйте анонси матчів на Email (демо).</p>
+            <form id="subForm" style="display:flex;gap:8px;margin-top:8px">
+              <input name="email" placeholder="твій@пошта.com" required style="flex:1;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:inherit" />
+              <button class="btn" type="submit">Підписатися</button>
+            </form>
+          </div>
+        </aside>
+      </section>
+
+      <section id="teams" style="margin-top:14px">
+        <div class="card">
+          <h2 style="margin:0 0 8px 0">Команди</h2>
+          <div class="teams-grid" id="teamsGrid">
+            <!-- team cards populated in JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> CS2 eSports Hub</div>
+      <div class="muted">Демо — всі функції локальні</div>
+    </footer>
+  </div>
+
+  <!-- modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <header style="display:flex;justify-content:space-between;align-items:center">
+        <div><strong id="modalTitle">Матч</strong><div class="muted" id="modalSub" style="font-size:12px"></div></div>
+        <button class="close" id="closeModal">✕</button>
+      </header>
+      <div style="margin-top:12px" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // приклад даних матчів
+    const matches = [
+      {id:1,teamA:'Team Alpha',teamB:'Red Dragons',time:'2025-11-05T19:00:00',status:'upcoming',map:'Ancient',stream:'https://twitch.tv/example'},
+      {id:2,teamA:'Blue Snipers',teamB:'Wildcard',time:new Date(new Date().getTime()-3600*1000).toISOString(),status:'past',map:'Inferno',stream:''},
+      {id:3,teamA:'Team Alpha',teamB:'Blue Snipers',time:new Date().toISOString(),status:'live',map:'Dust2',stream:'https://twitch.tv/examplelive'}
+    ];
+
+    const matchList = document.getElementById('matchList');
+    function renderMatches(filter='all'){
+      matchList.innerHTML = '';
+      const filtered = matches.filter(m=> filter==='all' ? true : m.status===filter);
+      filtered.forEach(m=>{
+        const el = document.createElement('div'); el.className='match'; el.tabIndex=0;
+        el.dataset.id = m.id;
+        el.innerHTML = `
+          <div class="team"><div class="badge">${m.teamA.split(' ')[0].charAt(0)}</div><div><strong>${m.teamA}</strong></div></div>
+          <div style="text-align:center">
+            <div class="muted time">${formatTime(m.time)}</div>
+            <div style="font-weight:800">vs</div>
+            <div class="muted" style="font-size:12px">${m.map}</div>
+          </div>
+          <div class="team" style="justify-content:flex-end"><div><strong>${m.teamB}</strong></div><div class="badge">${m.teamB.split(' ')[0].charAt(0)}</div></div>
+        `;
+        el.addEventListener('click', ()=> openMatch(m));
+        el.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openMatch(m); });
+        matchList.appendChild(el);
+      });
+      if(filtered.length===0) matchList.innerHTML = '<div class="muted">Матчів не знайдено</div>';
+    }
+
+    function formatTime(iso){
+      const d = new Date(iso);
+      if(isNaN(d)) return '';
+      return d.toLocaleString('uk-UA', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    }
+
+    renderMatches();
+
+    document.querySelectorAll('.filter').forEach(f=>{
+      f.addEventListener('click', ()=>{
+        document.querySelectorAll('.filter').forEach(b=>b.style.background='');
+        f.style.background='linear-gradient(90deg,var(--accent),var(--accent-2))';
+        renderMatches(f.dataset.filter);
+      });
+    });
+
+    // modal
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSub = document.getElementById('modalSub');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+
+    function openMatch(m){
+      modalTitle.textContent = m.teamA + ' — ' + m.teamB;
+      modalSub.textContent = 'Карта: ' + m.map + ' • Статус: ' + m.status;
+      modalBody.innerHTML = `
+        <p class="muted">Час: ${formatTime(m.time)}</p>
+        <p class="muted">Трансляція: ${m.stream ? '<a href="'+m.stream+'" target="_blank">Переглянути</a>' : 'Немає'}</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="#" onclick="alert('Квитки (демо)')">Купити квиток</a>
+          <a class="btn" href="#" onclick="alert('Побачити статистику (демо))' )">Статистика</a>
+        </div>
+      `;
+      modal.classList.add('open');
+    }
+
+    closeModal.addEventListener('click', ()=> modal.classList.remove('open'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('open'); });
+
+    // teams
+    const teams = [
+      {name:'Team Alpha',players:['A1','A2','A3','A4','A5'],twitter:'#'},
+      {name:'Red Dragons',players:['R1','R2','R3','R4','R5'],twitter:'#'},
+      {name:'Blue Snipers',players:['B1','B2','B3','B4','B5'],twitter:'#'},
+      {name:'Wildcard',players:['W1','W2','W3','W4','W5'],twitter:'#'}
+    ];
+
+    const teamsGrid = document.getElementById('teamsGrid');
+    teams.forEach(t=>{
+      const el = document.createElement('div'); el.className='team-card';
+      el.innerHTML = `
+        <div class="team-logo">${t.name.split(' ').map(w=>w.charAt(0)).join('')}</div>
+        <div style="margin-top:10px;font-weight:700">${t.name}</div>
+        <div class="muted" style="font-size:13px;margin-top:6px">Склад: ${t.players.join(', ')}</div>
+        <div style="margin-top:10px"><a class="btn" href="${t.twitter}" target="_blank">Профіль</a></div>
+      `;
+      teamsGrid.appendChild(el);
+    });
+
+    // standings refresh (demo shuffle)
+    document.getElementById('refreshStandings').addEventListener('click', ()=>{
+      const tbody = document.querySelector('#standings tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      // просте перемішування
+      for(let i=rows.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); tbody.appendChild(rows[j]); rows.splice(j,1); }
+      alert('Турнірна таблиця оновлена (демо).');
+    });
+
+    // subscription demo
+    document.getElementById('subForm').addEventListener('submit', e=>{
+      e.preventDefault(); const em = e.target.email.value; if(!em) return; const list = JSON.parse(localStorage.getItem('cs2_subs')||'[]'); list.push({email:em,at:new Date().toISOString()}); localStorage.setItem('cs2_subs',JSON.stringify(list)); alert('Дякуємо! Ви підписані (демо): ' + em); e.target.reset();
+    });
+
+    // keyboard shortcut: 'l' -> open live match if exists
+    document.addEventListener('keydown', e=>{ if(e.key==='l'){ const live = matches.find(m=>m.status==='live'); if(live) openMatch(live); else alert('Немає активних трансляцій.'); } });
+
+  </script>
+</body>
+</html>
